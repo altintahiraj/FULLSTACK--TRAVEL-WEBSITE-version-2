@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+*.local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.tsbuildinfo
+coverage/
+*.log
+.vite/
+backend/uploads/*
+!backend/uploads/.gitkeep

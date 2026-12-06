@@ -1,0 +1,12 @@
+.summer-deals-page {
+  min-height: 80vh;
+}
+
+.summer-deals-card__image-wrap {
+  height: 170px;
+}
+
+.summer-deals-card__image {
+  height: 100%;
+  object-fit: cover;
+}

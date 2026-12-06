@@ -1,0 +1,129 @@
+{
+  "nav": {
+    "home": "Kryefaqja",
+    "holidays": "Pushime",
+    "cityBreaks": "Qytete",
+    "destinations": "Destinacione",
+    "worldMap": "Harta Botërore",
+    "aiPlanner": "Planifikues AI",
+    "budget": "Simuluesi",
+    "moodBoard": "Mood Board",
+    "contact": "Kontakt",
+    "signIn": "Hyr",
+    "signInRegister": "Hyr / Regjistrohu",
+    "myDashboard": "Paneli Im",
+    "adminPanel": "Paneli Admin",
+    "savedTrips": "Udhëtimet e ruajtura",
+    "signOut": "Dil"
+  },
+  "home": {
+    "heroTitle": "Zbulo Aventurën Tënde",
+    "heroSubtitle": "Eksploro destinacionet më të bukura të botës",
+    "featuredTitle": "Destinacionet e Veçanta",
+    "featuredSubtitle": "Eksperienca të zgjedhura për çdo lloj udhëtari",
+    "whyTitle": "Pse të Udhëtosh Me Ne",
+    "whySubtitle": "Kemi mbi një dekadë duke krijuar udhëtime të paharrueshme",
+    "styleTitle": "Gjej Stilin Tënd të Udhëtimit",
+    "styleLabel": "Diçka për të Gjithë",
+    "cityBreaks": "Pushime Urbane",
+    "beachSun": "Plazh & Diell",
+    "adventure": "Aventurë",
+    "luxuryEscapes": "Luksi",
+    "familyHolidays": "Pushime Familjare",
+    "allInclusive": "All Inclusive",
+    "viewAll": "Shiko të Gjitha Destinacionet",
+    "bookNow": "Rezervo",
+    "from": "Nga",
+    "nights": "netë",
+    "featured": "I Veçantë",
+    "allDestinations": "Të Gjitha Destinacionet"
+  },
+  "contact": {
+    "heroTitle": "Le të Planifikojmë Diçka të Jashtëzakonshme",
+    "heroSubtitle": "Ekspertët tanë janë të disponueshëm 7 ditë në javë për të ndërtuar pushimin tuaj perfekt",
+    "heroTitle2": "Flisni me një Ekspert Real",
+    "heroSubtitle2": "Jo chatbot, jo call centre - një specialist i vërtetë që ka vizituar çdo destinacion",
+    "name": "Emri i Plotë",
+    "email": "Adresa Email",
+    "phone": "Numri i Telefonit",
+    "subject": "Subjekti",
+    "message": "Mesazhi",
+    "send": "Dërgo Mesazhin",
+    "sending": "Duke dërguar...",
+    "success": "Mesazhi u dërgua me sukses!",
+    "error": "Dërgimi dështoi. Provo përsëri."
+  },
+  "footer": {
+    "description": "Duke krijuar përvoja udhëtimi të paharrueshme në Evropë, Azi dhe Afrikë që nga 2010. ATOL i mbrojtur · I çmuar · I besuar nga 12,000+ udhëtarë.",
+    "tagline": "Udhëtimi yt fillon këtu.",
+    "quickLinks": "Lidhje të Shpejta",
+    "destinations": "Destinacione",
+    "services": "Shërbime",
+    "contact": "Kontakt",
+    "newsletter": "Buletini",
+    "newsletterText": "Abonohu për ofertat më të mira dhe inspirim udhëtimi.",
+    "subscribe": "Abonohu",
+    "rights": "Të gjitha të drejtat e rezervuara.",
+    "yourEmail": "Adresa juaj email",
+    "atolTitle": "I mbrojtur nga ATOL",
+    "atolCopy": "Të gjitha pushimet janë të mbrojtura plotësisht nga Autoriteti i Aviacionit Civil",
+    "destLinks": {
+      "europe": "Evropë",
+      "asiaPacific": "Azi & Paqësor",
+      "africa": "Afrikë",
+      "maldives": "Maldive",
+      "cityBreaks": "Pushime Urbane",
+      "allInclusive": "All Inclusive"
+    },
+    "serviceLinks": {
+      "holidayPackages": "Paketa Pushimesh",
+      "cityBreaks": "Pushime Urbane",
+      "luxuryTravel": "Udhëtim Luksi",
+      "groupTravel": "Udhëtim Grupi",
+      "businessTravel": "Udhëtim Biznesi",
+      "visaAssistance": "Asistencë Vize"
+    },
+    "legalLinks": {
+      "privacy": "Politika e Privatësisë",
+      "terms": "Kushtet e Shërbimit",
+      "cookies": "Politika e Cookie-ve"
+    }
+  },
+  "moodBoard": {
+    "title": "Travel Mood Board",
+    "subtitle": "Zgjidh disponimin tënd dhe lër AI-në të gjejë destinacionet perfekte",
+    "generateBtn": "Gjenero Mood Board-in Tim",
+    "generatingBtn": "Duke gjetur udhëtimin perfekt...",
+    "loadingText": "AI-ja jonë po kuron rekomandimet tuaja personale...",
+    "error": "Nuk mund të ngarkoheshin rekomandimet. Provo përsëri.",
+    "resultsTitle": "Rekomandimet",
+    "availableOn": "Disponibël në faqen tonë",
+    "viewDetails": "Shiko Detajet",
+    "moods": {
+      "adventure": "Aventurë",
+      "romantic": "Romantike",
+      "relaxation": "Relaksim",
+      "cultural": "Kulturore",
+      "beach": "Plazh & Diell",
+      "city": "Jeta Urbane",
+      "nature": "Natyrë",
+      "luxury": "Luksi"
+    }
+  },
+  "aiPlanner": {
+    "title": "Planifikues Udhëtimi AI",
+    "subtitle": "Përshkruaj udhëtimin e ëndrrave dhe AI-ja ndërton itinerarin tënd personal",
+    "placeholder": "p.sh. Dua një pushim plazhi 5-ditor në Evropë nën €600...",
+    "send": "Dërgo",
+    "error": "Diçka shkoi gabim. Provo përsëri.",
+    "welcome": "Përshëndetje! Jam planifikuesi juaj personal i udhëtimeve. Tregomëni destinacionin, buxhetin dhe ditët."
+  },
+  "budget": {
+    "title": "Simuluesi i Buxhetit",
+    "subtitle": "Planifiko buxhetin e udhëtimit dhe shiko sa larg shkon paraja jote"
+  },
+  "map": {
+    "title": "Harta Botërore e Destinacioneve",
+    "subtitle": "Eksploro të gjitha destinacionet tona rreth botës"
+  }
+}

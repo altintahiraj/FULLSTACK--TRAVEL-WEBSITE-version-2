@@ -1,0 +1,61 @@
+.signin-page {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(245, 245, 245, 0.7) 100%);
+}
+
+.signin-card {
+  border-radius: 18px;
+}
+
+.signin-title {
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.signin-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  background: #f4f1ec;
+  padding: 10px;
+  border-radius: 14px;
+}
+
+.signin-switch-btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 10px;
+  font-weight: 600;
+  background: transparent;
+  color: #6c757d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signin-switch-btn.active {
+  background: #ffffff;
+  color: #212529;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+}
+
+.signin-submit {
+  border: 0;
+  border-radius: 14px;
+  padding: 14px;
+  font-weight: 700;
+  background: #d2a679;
+}
+
+.signin-submit:hover {
+  background: #c99768;
+}
+
+.signin-link {
+  color: #c99768;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.signin-link:hover {
+  text-decoration: underline;
+}

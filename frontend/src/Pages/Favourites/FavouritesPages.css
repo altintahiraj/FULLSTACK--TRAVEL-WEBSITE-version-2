@@ -1,0 +1,25 @@
+.favourites-page {
+  min-height: 80vh;
+}
+
+.favourites-results-page {
+  padding-top: calc(40px + 68px);
+}
+
+.favourites-description {
+  max-width: 850px;
+}
+
+.favourites-card-image {
+  height: 160px;
+}
+
+.favourites-result-card-image {
+  height: 240px;
+}
+
+.favourites-card-image img,
+.favourites-result-card-image img {
+  height: 100%;
+  object-fit: cover;
+}

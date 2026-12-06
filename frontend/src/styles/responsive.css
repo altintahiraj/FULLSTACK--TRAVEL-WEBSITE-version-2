@@ -1,0 +1,825 @@
+/* ═══════════════════════════════════════════════════════════════
+   REACT TRAVEL — RESPONSIVE.CSS  (v4 FINAL)
+   Breakpoints: 320 · 480 · 768 · 992 · 1200
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Global base ── */
+html,
+body {
+  overflow-x: hidden !important;
+  max-width: 100vw;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+}
+
+/* ═══ NAVBAR ═══════════════════════════════════════════════════ */
+@media (min-width: 992px) {
+
+  .mobile-menu-btn,
+  .nav-hamburger {
+    display: none !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .navbar-links {
+    display: none !important;
+  }
+
+  .mobile-menu-btn,
+  .nav-hamburger {
+    display: flex !important;
+  }
+}
+
+@media (max-width: 479px) {
+  nav>div {
+    padding: 0 12px !important;
+  }
+}
+
+/* ═══ HERO ══════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+  .rt-hero {
+    min-height: 92vh !important;
+  }
+
+  .rt-hero-title {
+    font-size: clamp(1.8rem, 7vw, 3rem) !important;
+    line-height: 1.12 !important;
+  }
+
+  .rt-hero-subtitle {
+    font-size: 0.95rem !important;
+    margin-bottom: 22px !important;
+  }
+
+  .rt-hero-actions {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+
+  .rt-hero-actions>* {
+    width: 100% !important;
+    max-width: 300px !important;
+    justify-content: center !important;
+  }
+
+  .rt-hero-filmstrip,
+  .rt-hero-counter,
+  .rt-hero-scroll-hint {
+    display: none !important;
+  }
+}
+
+@media (max-width: 479px) {
+  .rt-hero-title {
+    font-size: clamp(1.5rem, 8vw, 2.2rem) !important;
+  }
+}
+
+/* ═══ INNER HERO ════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+  .ih-wrap {
+    min-height: 260px !important;
+  }
+
+  .ih-title {
+    font-size: 1.85rem !important;
+  }
+
+  .ih-strip {
+    display: none !important;
+  }
+}
+
+@media (max-width: 479px) {
+  .ih-wrap {
+    min-height: 210px !important;
+  }
+
+  .ih-title {
+    font-size: 1.5rem !important;
+  }
+}
+
+/* ═══ SECTIONS ══════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+  .rt-section {
+    padding: 56px 0 !important;
+    overflow-x: hidden;
+  }
+
+  .rt-container {
+    padding: 0 16px !important;
+  }
+
+  .rt-section-header {
+    margin-bottom: 28px !important;
+  }
+}
+
+@media (max-width: 479px) {
+  .rt-section {
+    padding: 40px 0 !important;
+  }
+
+  .rt-container {
+    padding: 0 14px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .rt-container {
+    padding: 0 10px !important;
+  }
+}
+
+/* ═══ HOME — grids ══════════════════════════════════════════════ */
+@media (max-width: 767px) {
+  .rt-featured-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .rt-featured-large,
+  .rt-featured-card {
+    height: 220px !important;
+  }
+
+  .rt-dest-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  .rt-holiday-types {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .rt-holiday-type {
+    height: 140px !important;
+  }
+
+  .rt-features-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .rt-continent-tabs {
+    justify-content: flex-start !important;
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    padding-bottom: 8px !important;
+    scrollbar-width: none;
+  }
+
+  .rt-continent-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rt-continent-tab {
+    flex-shrink: 0 !important;
+  }
+
+  .rt-parallax-cta {
+    padding: 60px 20px !important;
+    min-height: 280px !important;
+    background-attachment: scroll !important;
+  }
+}
+
+@media (min-width: 480px) and (max-width: 767px) {
+  .rt-dest-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 479px) {
+  .rt-holiday-types {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .rt-holiday-type {
+    height: 115px !important;
+  }
+
+  .rt-holiday-type-label {
+    font-size: 11px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .rt-holiday-types {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  .rt-holiday-type {
+    height: 100px !important;
+  }
+}
+
+/* ═══ CAROUSEL — Holidays & City Breaks ════════════════════════ */
+
+/* Viewport: always clip overflow */
+.hl-carousel-viewport,
+.cb-carousel-viewport {
+  overflow: hidden !important;
+  width: 100% !important;
+}
+
+/* Track: JS sets gap inline, remove CSS gap */
+.hl-carousel-track,
+.cb-carousel-track {
+  display: flex !important;
+  will-change: transform;
+}
+
+/* Cards: JS controls width, never let CSS override */
+.hl-dest-card,
+.cb-card {
+  flex-shrink: 0 !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Wrap: contain arrows within bounds */
+.hl-carousel-wrap,
+.cb-carousel-wrap {
+  position: relative;
+  overflow: hidden;
+  /* clip protruding arrows */
+  padding: 8px 0 44px;
+}
+
+/* Arrows: always visible, anchored to wrap */
+.hl-carousel-btn,
+.cb-carousel-btn {
+  position: absolute;
+  top: 42%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex !important;
+  /* always show */
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s;
+}
+
+.hl-carousel-btn:hover,
+.cb-carousel-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.hl-carousel-btn.prev,
+.cb-carousel-btn.prev {
+  left: 4px;
+}
+
+.hl-carousel-btn.next,
+.cb-carousel-btn.next {
+  right: 4px;
+}
+
+.hl-carousel-btn.disabled,
+.cb-carousel-btn.disabled {
+  opacity: 0.25 !important;
+  pointer-events: none !important;
+}
+
+/* Dots */
+.hl-carousel-dots,
+.cb-dots {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.hl-dot,
+.cb-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: var(--border);
+  cursor: pointer;
+  transition: all 0.25s;
+  padding: 0;
+}
+
+.hl-dot.active,
+.cb-dot.active {
+  background: var(--accent);
+  width: 22px;
+  border-radius: 4px;
+}
+
+/* Section inline header */
+.hl-section-header-inline,
+.cb-section-hdr {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 600px) {
+
+  .hl-section-header-inline,
+  .cb-section-hdr {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+}
+
+/* ═══ HOLIDAYS PAGE ══════════════════════════════════════════════ */
+@media (max-width: 767px) {
+  .hl-hero-sub {
+    font-size: 15px !important;
+    margin-bottom: 22px !important;
+  }
+
+  .hl-hero-stats {
+    gap: 16px !important;
+    padding-top: 18px !important;
+  }
+
+  .hl-hero-stat strong {
+    font-size: 20px !important;
+  }
+
+  .hl-section-banner {
+    height: 200px !important;
+  }
+
+  .hl-section-banner-title {
+    font-size: 1.7rem !important;
+  }
+
+  .hl-section-banner-content {
+    padding: 0 16px !important;
+  }
+
+  .hl-types-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .hl-deals-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  .hl-testimonials {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  .hl-cta-section {
+    padding: 60px 20px !important;
+    min-height: 280px !important;
+    background-attachment: scroll !important;
+  }
+}
+
+@media (max-width: 479px) {
+  .hl-hero-actions {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  .hl-hero-actions>* {
+    width: 100% !important;
+    max-width: 300px !important;
+    justify-content: center !important;
+  }
+
+  .hl-hero-stats {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  .hl-types-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .hl-type-card {
+    padding: 16px 12px !important;
+  }
+
+  .hl-type-sub {
+    display: none !important;
+  }
+
+  .hl-section-banner {
+    height: 170px !important;
+  }
+}
+
+@media (min-width: 480px) and (max-width: 767px) {
+  .hl-deals-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .hl-testimonials {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* ═══ CITY BREAKS PAGE ══════════════════════════════════════════ */
+@media (max-width: 767px) {
+  .cb-includes-strip {
+    padding: 26px 0 !important;
+  }
+
+  .cb-includes-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  .cb-city-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+  }
+
+  .cb-city-large {
+    grid-column: span 2 !important;
+  }
+
+  .cb-city-tile {
+    min-height: 185px !important;
+  }
+
+  .cb-city-hero {
+    height: 210px !important;
+  }
+
+  .cb-city-hero-title {
+    font-size: 1.8rem !important;
+  }
+
+  .cb-promise-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  .cb-cta {
+    padding: 60px 20px !important;
+    min-height: 280px !important;
+    background-attachment: scroll !important;
+  }
+}
+
+@media (max-width: 479px) {
+  .cb-city-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .cb-city-large {
+    grid-column: span 1 !important;
+  }
+
+  .cb-city-tile {
+    min-height: 165px !important;
+  }
+
+  .cb-promise-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .cb-includes-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .cb-city-tile {
+    min-height: 140px !important;
+  }
+
+  .cb-city-tile-name {
+    font-size: 16px !important;
+  }
+}
+
+/* ═══ DESTINATION DETAIL ════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .dp-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .dp-right,
+  .dp-booking-card {
+    position: static !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .dp-hero-main {
+    height: 290px !important;
+  }
+
+  .dp-hero-thumbs {
+    display: none !important;
+  }
+
+  .dp-highlights,
+  .dp-why-grid,
+  .dp-related-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .dp-content {
+    padding: 26px 16px 60px !important;
+  }
+}
+
+@media (max-width: 479px) {
+  .dp-hero {
+    padding: 0 12px !important;
+    margin-top: 12px !important;
+  }
+
+  .dp-hero-main {
+    height: 210px !important;
+    border-radius: 14px !important;
+  }
+
+  .dp-content {
+    padding: 18px 12px 50px !important;
+  }
+
+  .dp-booking-card {
+    padding: 18px 14px !important;
+    border-radius: 16px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .dp-hero-main {
+    height: 180px !important;
+  }
+}
+
+/* ═══ RECENT HOLIDAYS CARDS ════════════════════════════════════ */
+@media (max-width: 767px) {
+  .recent-holidays .card {
+    flex-direction: column !important;
+  }
+
+  .recent-holidays .img-div {
+    height: 170px !important;
+    width: 100% !important;
+    border-radius: 8px 8px 0 0 !important;
+  }
+
+  .recent-holidays .col-sm-6 {
+    width: 100% !important;
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+@media (max-width: 479px) {
+  .recent-holidays .img-div {
+    height: 145px !important;
+  }
+}
+
+/* ═══ EVERYONE HOLIDAYS CARDS ══════════════════════════════════ */
+@media (max-width: 767px) {
+  .everyone-holidays-section .col-md-6 {
+    width: 50% !important;
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+  }
+
+  .everyone-holidays-section .card {
+    height: 200px !important;
+  }
+}
+
+@media (max-width: 479px) {
+  .everyone-holidays-section .col-md-6 {
+    width: 100% !important;
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+
+  .everyone-holidays-section .card {
+    height: 190px !important;
+  }
+}
+
+/* ═══ HOLIDAY & CITY BREAK DETAIL ══════════════════════════════ */
+@media (max-width: 767px) {
+
+  .col-lg-7,
+  .col-lg-5 {
+    width: 100% !important;
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+
+  .rounded.overflow-hidden img {
+    max-height: 250px !important;
+  }
+}
+
+/* ═══ CONTACT PAGE ══════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+    gap: 36px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-form-card {
+    padding: 22px 16px !important;
+    border-radius: 16px !important;
+  }
+
+  .contact-fields-row {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+}
+
+/* ═══ BOOKING MODAL ════════════════════════════════════════════ */
+@media (max-width: 575px) {
+  .modal-dialog {
+    margin: 10px !important;
+    max-width: calc(100vw - 20px) !important;
+  }
+
+  .modal-body .row>[class*="col"] {
+    width: 100% !important;
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+
+  .modal-footer .btn {
+    flex: 1 !important;
+  }
+}
+
+/* ═══ PARALLAX: disable fixed on mobile (iOS fix) ══════════════ */
+@media (max-width: 767px) {
+
+  .second-hero-section,
+  .hl-cta-section,
+  .cb-cta,
+  .rt-parallax-cta,
+  [class*="parallax"],
+  footer {
+    background-attachment: scroll !important;
+  }
+}
+
+/* ═══ FOOTER ════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  footer [class*="col-md"],
+  footer [class*="col-lg"] {
+    width: 100% !important;
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    text-align: center !important;
+    padding: 16px 16px !important;
+  }
+
+  footer ul {
+    padding-left: 0 !important;
+    list-style: none !important;
+  }
+
+  footer [class*="social"],
+  footer [class*="d-flex"][class*="gap"] {
+    justify-content: center !important;
+  }
+}
+
+/* ═══ BOOTSTRAP / GLOBAL ════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  .container,
+  .container-fluid {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  .py-5 {
+    padding-top: 2.5rem !important;
+    padding-bottom: 2.5rem !important;
+  }
+
+  .table-responsive {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 479px) {
+
+  .container,
+  .container-fluid {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+}
+
+/* ═══ iOS: prevent zoom on focus ═══════════════════════════════ */
+@media (max-width: 767px) {
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="tel"],
+  input[type="date"],
+  input[type="search"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* ═══ ADMIN — form responsive ══════════════════════════════════ */
+@media (max-width: 768px) {
+  .dest-form-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .dest-fields-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .dest-stats-grid {
+    grid-template-columns: 1fr 1fr 1fr !important;
+  }
+}
+
+@media (max-width: 479px) {
+  .dest-fields-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .dest-stats-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ═══ PRINT ═════════════════════════════════════════════════════ */
+@media print {
+
+  nav,
+  footer,
+  .rt-hero-arrow,
+  .rt-hero-filmstrip,
+  .admin-sidebar,
+  .mobile-menu-btn,
+  button,
+  .modal {
+    display: none !important;
+  }
+
+  body {
+    font-size: 12pt !important;
+    color: #000 !important;
+    background: #fff !important;
+  }
+}

@@ -1,0 +1,189 @@
+import React, { useEffect, useState } from 'react';
+import { useAuth } from '../../../Context/AuthContext.jsx';
+import {
+  get_all_destinations_service, getImageUrl,
+  delete_destination_service, update_destination_service, create_destination_service,
+} from '../../../Services/Destinations.jsx';
+
+export default function Destinations() {
+  const { token } = useAuth();
+  const [dests, setDests] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [alert, setAlert] = useState({type:'',msg:''});
+  const [query, setQuery] = useState('');
+  const [cont, setCont] = useState('all');
+  const [editId, setEditId] = useState(null);
+  const [form, setForm] = useState({});
+  const [showForm, setShowForm] = useState(false);
+
+  useEffect(() => { loadDests(); }, []);
+
+  const loadDests = async () => {
+    setLoading(true);
+    try { const r = await get_all_destinations_service(token); setDests(r.data||[]); }
+    catch { setAlert({type:'error',msg:'Failed to load destinations.'}); }
+    finally { setLoading(false); }
+  };
+
+  const showAlert = (type,msg) => { setAlert({type,msg}); setTimeout(()=>setAlert({type:'',msg:''}),3000); };
+
+  const handleToggleStatus = async (d) => {
+    try {
+      const newStatus = d.status==='published' ? 'draft' : 'published';
+      await update_destination_service(d.id, {...d,status:newStatus}, null, token);
+      setDests(ds=>ds.map(x=>x.id===d.id?{...x,status:newStatus}:x));
+      showAlert('success',`Destination ${newStatus}.`);
+    } catch { showAlert('error','Update failed.'); }
+  };
+
+  const handleDelete = async id => {
+    if (!confirm('Delete this destination?')) return;
+    try { await delete_destination_service(id,token); setDests(ds=>ds.filter(x=>x.id!==id)); showAlert('success','Deleted.'); }
+    catch { showAlert('error','Delete failed.'); }
+  };
+
+  const startEdit = (d) => { setForm({...d}); setEditId(d.id); setShowForm(true); };
+  const startNew  = () => { setForm({title:'',location:'',continent:'europe',nights:7,priceFrom:'£999',status:'draft',featured:false}); setEditId(null); setShowForm(true); };
+
+  const handleSave = async e => {
+    e.preventDefault();
+    try {
+      if (editId) { await update_destination_service(editId,form,null,token); showAlert('success','Destination updated.'); }
+      else        { await create_destination_service(form,null,token); showAlert('success','Destination created.'); }
+      setShowForm(false);
+      await loadDests();
+    } catch { showAlert('error','Save failed.'); }
+  };
+
+  const filtered = dests.filter(d => {
+    const mQ = !query || [d.title,d.location].join(' ').toLowerCase().includes(query.toLowerCase());
+    const mC = cont==='all' || d.continent===cont;
+    return mQ && mC;
+  });
+
+  return (
+    <div>
+      {alert.msg && <div className={`admin-alert ${alert.type}`}>{alert.type==='success'?'✓':'✗'} {alert.msg}</div>}
+
+      {/* Stats */}
+      <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:16,marginBottom:24}}>
+        {[
+          { label:'Total', value:dests.length, icon:'🗺', color:'#6366f1', bg:'rgba(99,102,241,0.1)' },
+          { label:'Published', value:dests.filter(d=>d.status==='published').length, icon:'✅', color:'#10b981', bg:'rgba(16,185,129,0.1)' },
+          { label:'Featured',  value:dests.filter(d=>d.featured).length, icon:'⭐', color:'#f59e0b', bg:'rgba(245,158,11,0.1)' },
+        ].map(s=>(
+          <div key={s.label} className="admin-stat-card">
+            <div className="admin-stat-icon" style={{background:s.bg,color:s.color}}>{s.icon}</div>
+            <div className="admin-stat-label">{s.label}</div>
+            <div className="admin-stat-value">{s.value}</div>
+          </div>
+        ))}
+      </div>
+
+      <div className="admin-filter-bar">
+        <div className="admin-search">
+          <svg className="admin-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input className="admin-search-input" placeholder="Search destinations…" value={query} onChange={e=>setQuery(e.target.value)}/>
+        </div>
+        <select className="admin-select" value={cont} onChange={e=>setCont(e.target.value)}>
+          <option value="all">All Continents</option>
+          <option value="europe">Europe</option>
+          <option value="asia">Asia</option>
+          <option value="africa">Africa</option>
+        </select>
+        <button className="admin-btn primary" onClick={startNew}>+ Add Destination</button>
+        <button className="admin-btn" onClick={loadDests}>Refresh</button>
+      </div>
+
+      {/* Edit form */}
+      {showForm && (
+        <div style={{background:'var(--bg-card)',border:'1px solid var(--border)',borderRadius:18,padding:28,marginBottom:24}}>
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:20}}>
+            <div className="admin-table-title">{editId ? 'Edit Destination' : 'New Destination'}</div>
+            <button className="admin-btn" onClick={()=>setShowForm(false)}>✕ Cancel</button>
+          </div>
+          <form onSubmit={handleSave}>
+            <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:16,marginBottom:16}}>
+              {[
+                {f:'title',l:'Title',t:'text'},
+                {f:'location',l:'Location',t:'text'},
+                {f:'nights',l:'Nights',t:'number'},
+                {f:'priceFrom',l:'Price (e.g. £999)',t:'text'},
+                {f:'rating',l:'Rating (e.g. 4.8)',t:'text'},
+              ].map(({f,l,t})=>(
+                <div key={f}>
+                  <label style={{display:'block',fontSize:11,fontWeight:700,textTransform:'uppercase',letterSpacing:1,color:'var(--text-muted)',marginBottom:6}}>{l}</label>
+                  <input type={t} value={form[f]||''} onChange={e=>setForm(p=>({...p,[f]:e.target.value}))} required={['title','location'].includes(f)}
+                    style={{width:'100%',padding:'10px 14px',borderRadius:10,border:'1.5px solid var(--border)',background:'var(--input-bg)',color:'var(--text-primary)',fontSize:13}}/>
+                </div>
+              ))}
+              <div>
+                <label style={{display:'block',fontSize:11,fontWeight:700,textTransform:'uppercase',letterSpacing:1,color:'var(--text-muted)',marginBottom:6}}>Continent</label>
+                <select value={form.continent||'europe'} onChange={e=>setForm(p=>({...p,continent:e.target.value}))} className="admin-select" style={{width:'100%'}}>
+                  <option value="europe">Europe</option>
+                  <option value="asia">Asia</option>
+                  <option value="africa">Africa</option>
+                </select>
+              </div>
+            </div>
+            <div style={{marginBottom:16}}>
+              <label style={{display:'block',fontSize:11,fontWeight:700,textTransform:'uppercase',letterSpacing:1,color:'var(--text-muted)',marginBottom:6}}>Description</label>
+              <textarea value={form.description||''} onChange={e=>setForm(p=>({...p,description:e.target.value}))} rows={3}
+                style={{width:'100%',padding:'10px 14px',borderRadius:10,border:'1.5px solid var(--border)',background:'var(--input-bg)',color:'var(--text-primary)',fontSize:13,resize:'vertical'}}/>
+            </div>
+            <div style={{display:'flex',gap:16,alignItems:'center',flexWrap:'wrap'}}>
+              <label style={{display:'flex',alignItems:'center',gap:8,fontSize:13,fontWeight:600,color:'var(--text-primary)',cursor:'pointer'}}>
+                <input type="checkbox" checked={!!form.featured} onChange={e=>setForm(p=>({...p,featured:e.target.checked}))} style={{width:16,height:16}}/>
+                Featured
+              </label>
+              <select value={form.status||'draft'} onChange={e=>setForm(p=>({...p,status:e.target.value}))} className="admin-select">
+                <option value="published">Published</option>
+                <option value="draft">Draft</option>
+              </select>
+              <button type="submit" className="admin-btn primary">{editId?'Update':'Create'} Destination</button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      <div className="admin-table-card">
+        <div className="admin-table-header">
+          <div><div className="admin-table-title">All Destinations</div><div className="admin-table-sub">{filtered.length} package{filtered.length!==1?'s':''}</div></div>
+        </div>
+        {loading ? <div className="admin-spinner"><div style={{width:36,height:36,border:'3px solid var(--border)',borderTopColor:'var(--accent)',borderRadius:'50%',animation:'spin 0.8s linear infinite',margin:'0 auto 10px'}}/>Loading…</div>
+        : filtered.length===0 ? <div className="admin-empty"><span className="admin-empty-icon">🗺</span>No destinations found.</div>
+        : (
+          <div style={{overflowX:'auto'}}>
+            <table className="admin-table">
+              <thead><tr><th>Destination</th><th>Location</th><th>Nights</th><th>Price</th><th>Status</th><th>Featured</th><th>Actions</th></tr></thead>
+              <tbody>{filtered.map(d=>(
+                <tr key={d.id}>
+                  <td>
+                    <div style={{display:'flex',alignItems:'center',gap:10}}>
+                      <div style={{width:42,height:42,borderRadius:10,backgroundImage:getImageUrl(d.image)?`url(${getImageUrl(d.image)})`:'linear-gradient(135deg,#6366f1,#0ea5e9)',backgroundSize:'cover',backgroundPosition:'center',flexShrink:0}}/>
+                      <div style={{fontWeight:700,color:'var(--text-primary)',maxWidth:160,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{d.title}</div>
+                    </div>
+                  </td>
+                  <td style={{fontSize:13,color:'var(--text-secondary)'}}>{d.location}</td>
+                  <td style={{fontWeight:600}}>{d.nights}</td>
+                  <td style={{fontWeight:700,color:'var(--accent)'}}>{d.priceFrom}</td>
+                  <td><button className="admin-btn" style={{fontSize:11,padding:'5px 10px'}} onClick={()=>handleToggleStatus(d)}>
+                    <span className={`admin-badge ${d.status}`}>{d.status}</span>
+                  </button></td>
+                  <td>{d.featured ? <span className="admin-badge published">⭐ Yes</span> : <span style={{color:'var(--text-muted)',fontSize:12}}>No</span>}</td>
+                  <td>
+                    <div style={{display:'flex',gap:6}}>
+                      <button className="admin-btn" style={{fontSize:11,padding:'5px 10px'}} onClick={()=>startEdit(d)}>Edit</button>
+                      <button className="admin-btn danger" style={{fontSize:11,padding:'5px 10px'}} onClick={()=>handleDelete(d.id)}>Delete</button>
+                    </div>
+                  </td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+        )}
+      </div>
+      <style>{'@keyframes spin{to{transform:rotate(360deg)}}'}</style>
+    </div>
+  );
+}

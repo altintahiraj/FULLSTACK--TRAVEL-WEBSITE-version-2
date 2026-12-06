@@ -1,0 +1,36 @@
+/* App-level overrides — all design system is in index.css */
+.App {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text-primary);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.app-navbar-spacer {
+  height: 68px;
+}
+
+/* ── Admin panel full dark/light support ── */
+.admin-sidebar {
+  background: var(--primary) !important;
+}
+
+/* Bootstrap form dark support */
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+  background-color: var(--input-bg) !important;
+  border-color: var(--input-border) !important;
+  color: var(--text-primary) !important;
+}
+[data-theme="dark"] .form-control::placeholder { color: var(--text-muted) !important; }
+[data-theme="dark"] .dropdown-item { color: var(--text-primary) !important; }
+[data-theme="dark"] .dropdown-item:hover { background: var(--bg-card-2) !important; }
+[data-theme="dark"] .alert-warning { background: rgba(245,158,11,0.15) !important; border-color: rgba(245,158,11,0.3) !important; color: #fbbf24 !important; }
+[data-theme="dark"] .alert-success { background: rgba(16,185,129,0.15) !important; border-color: rgba(16,185,129,0.3) !important; color: #6ee7b7 !important; }
+[data-theme="dark"] .alert-danger  { background: rgba(239,68,68,0.15) !important; border-color: rgba(239,68,68,0.3) !important; color: #fca5a5 !important; }
+[data-theme="dark"] .btn-outline-dark { color: var(--text-primary) !important; border-color: var(--border) !important; }
+[data-theme="dark"] .btn-outline-secondary { color: var(--text-secondary) !important; border-color: var(--border) !important; }
+[data-theme="dark"] .nav-tabs { border-color: var(--border) !important; }
+[data-theme="dark"] .nav-tabs .nav-link { color: var(--text-secondary) !important; }
+[data-theme="dark"] .nav-tabs .nav-link.active { color: var(--text-primary) !important; background: var(--bg-card) !important; border-color: var(--border) !important; }
+[data-theme="dark"] .badge.text-dark { color: var(--text-primary) !important; }

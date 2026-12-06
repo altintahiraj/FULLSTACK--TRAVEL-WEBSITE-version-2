@@ -1,0 +1,129 @@
+{
+  "nav": {
+    "home": "Home",
+    "holidays": "Holidays",
+    "cityBreaks": "City Breaks",
+    "destinations": "Destinations",
+    "worldMap": "World Map",
+    "aiPlanner": "AI Planner",
+    "budget": "Budget Sim",
+    "moodBoard": "Mood Board",
+    "contact": "Contact",
+    "signIn": "Sign In",
+    "signInRegister": "Sign In / Register",
+    "myDashboard": "My Dashboard",
+    "adminPanel": "Admin Panel",
+    "savedTrips": "Saved Trips",
+    "signOut": "Sign Out"
+  },
+  "home": {
+    "heroTitle": "Discover Your Next Adventure",
+    "heroSubtitle": "Explore the world's most breathtaking destinations",
+    "featuredTitle": "Featured Destinations",
+    "featuredSubtitle": "Handpicked experiences for every type of traveller",
+    "whyTitle": "Why Travel With Us",
+    "whySubtitle": "We've been crafting unforgettable journeys for over a decade",
+    "styleTitle": "Find Your Style of Travel",
+    "styleLabel": "Something for Everyone",
+    "cityBreaks": "City Breaks",
+    "beachSun": "Beach & Sun",
+    "adventure": "Adventure",
+    "luxuryEscapes": "Luxury Escapes",
+    "familyHolidays": "Family Holidays",
+    "allInclusive": "All Inclusive",
+    "viewAll": "View All Destinations",
+    "bookNow": "Book Now",
+    "from": "From",
+    "nights": "nights",
+    "featured": "Featured",
+    "allDestinations": "All Destinations"
+  },
+  "contact": {
+    "heroTitle": "Let's Plan Something Extraordinary",
+    "heroSubtitle": "Our travel experts are available 7 days a week to build your perfect holiday - from first question to final boarding pass",
+    "heroTitle2": "Talk to a Real Travel Expert",
+    "heroSubtitle2": "Not a chatbot, not a call centre - a genuine specialist who has visited every destination we sell",
+    "name": "Full Name",
+    "email": "Email Address",
+    "phone": "Phone Number",
+    "subject": "Subject",
+    "message": "Message",
+    "send": "Send Message",
+    "sending": "Sending...",
+    "success": "Message sent successfully!",
+    "error": "Failed to send. Please try again."
+  },
+  "footer": {
+    "description": "Creating unforgettable travel experiences across Europe, Asia and Africa since 2010. ATOL protected · Award winning · Trusted by 12,000+ travellers.",
+    "tagline": "Your journey starts here.",
+    "quickLinks": "Quick Links",
+    "destinations": "Destinations",
+    "services": "Services",
+    "contact": "Contact",
+    "newsletter": "Newsletter",
+    "newsletterText": "Subscribe for the latest travel deals and inspiration.",
+    "subscribe": "Subscribe",
+    "rights": "All rights reserved. Registered in England & Wales.",
+    "yourEmail": "Your email address",
+    "atolTitle": "ATOL Protected",
+    "atolCopy": "All holidays fully protected by the Civil Aviation Authority",
+    "destLinks": {
+      "europe": "Europe",
+      "asiaPacific": "Asia & Pacific",
+      "africa": "Africa",
+      "maldives": "Maldives",
+      "cityBreaks": "City Breaks",
+      "allInclusive": "All Inclusive"
+    },
+    "serviceLinks": {
+      "holidayPackages": "Holiday Packages",
+      "cityBreaks": "City Breaks",
+      "luxuryTravel": "Luxury Travel",
+      "groupTravel": "Group Travel",
+      "businessTravel": "Business Travel",
+      "visaAssistance": "Visa Assistance"
+    },
+    "legalLinks": {
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service",
+      "cookies": "Cookie Policy"
+    }
+  },
+  "moodBoard": {
+    "title": "Travel Mood Board",
+    "subtitle": "Pick your vibe and let AI match you with the perfect destinations",
+    "generateBtn": "Generate My Mood Board",
+    "generatingBtn": "Finding your perfect trip...",
+    "loadingText": "Our AI is curating your personalised recommendations...",
+    "error": "Could not load recommendations. Please try again.",
+    "resultsTitle": "Recommendations",
+    "availableOn": "Available on our website",
+    "viewDetails": "View Details",
+    "moods": {
+      "adventure": "Adventure",
+      "romantic": "Romantic",
+      "relaxation": "Relaxation",
+      "cultural": "Cultural",
+      "beach": "Beach & Sun",
+      "city": "City Life",
+      "nature": "Nature",
+      "luxury": "Luxury"
+    }
+  },
+  "aiPlanner": {
+    "title": "AI Trip Planner",
+    "subtitle": "Describe your dream trip and our AI builds a personalised itinerary for you",
+    "placeholder": "e.g. I want a 5-day beach holiday in Europe under €600...",
+    "send": "Send",
+    "error": "Something went wrong. Please try again.",
+    "welcome": "Hello! I'm your personal travel planner. Tell me your destination dreams, budget, and how many days, and I'll craft the perfect itinerary for you."
+  },
+  "budget": {
+    "title": "Budget Simulator",
+    "subtitle": "Plan your trip budget and see how far your money goes"
+  },
+  "map": {
+    "title": "World Destination Map",
+    "subtitle": "Explore all our destinations around the globe"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "holidays": "Vacaciones",
+    "cityBreaks": "Escapadas",
+    "destinations": "Destinos",
+    "worldMap": "Mapa Mundial",
+    "aiPlanner": "Planificador IA",
+    "budget": "Simulador",
+    "moodBoard": "Mood Board",
+    "contact": "Contacto",
+    "signIn": "Iniciar sesión",
+    "signInRegister": "Iniciar / Registrarse",
+    "myDashboard": "Mi Panel",
+    "adminPanel": "Panel Admin",
+    "savedTrips": "Viajes guardados",
+    "signOut": "Cerrar sesión"
+  },
+  "home": {
+    "heroTitle": "Descubre Tu Próxima Aventura",
+    "heroSubtitle": "Explora los destinos más impresionantes del mundo",
+    "featuredTitle": "Destinos Destacados",
+    "featuredSubtitle": "Experiencias seleccionadas para cada tipo de viajero",
+    "whyTitle": "Por Qué Viajar Con Nosotros",
+    "whySubtitle": "Llevamos más de una década creando viajes inolvidables",
+    "styleTitle": "Encuentra Tu Estilo de Viaje",
+    "styleLabel": "Algo para Todos",
+    "cityBreaks": "Escapadas Urbanas",
+    "beachSun": "Playa y Sol",
+    "adventure": "Aventura",
+    "luxuryEscapes": "Escapadas de Lujo",
+    "familyHolidays": "Vacaciones Familiares",
+    "allInclusive": "Todo Incluido",
+    "viewAll": "Ver Todos los Destinos",
+    "bookNow": "Reservar",
+    "from": "Desde",
+    "nights": "noches",
+    "featured": "Destacado",
+    "allDestinations": "Todos los Destinos"
+  },
+  "contact": {
+    "heroTitle": "Planifiquemos Algo Extraordinario",
+    "heroSubtitle": "Nuestros expertos están disponibles 7 días a la semana para construir tus vacaciones perfectas",
+    "heroTitle2": "Habla con un Experto Real",
+    "heroSubtitle2": "No un chatbot, no un call centre - un especialista genuino que ha visitado cada destino",
+    "name": "Nombre Completo",
+    "email": "Correo Electrónico",
+    "phone": "Número de Teléfono",
+    "subject": "Asunto",
+    "message": "Mensaje",
+    "send": "Enviar Mensaje",
+    "sending": "Enviando...",
+    "success": "¡Mensaje enviado correctamente!",
+    "error": "Error al enviar. Inténtalo de nuevo."
+  },
+  "footer": {
+    "description": "Creando experiencias de viaje inolvidables en Europa, Asia y África desde 2010. Protegido por ATOL · Premiado · Confiado por más de 12.000 viajeros.",
+    "tagline": "Tu viaje comienza aquí.",
+    "quickLinks": "Enlaces Rápidos",
+    "destinations": "Destinos",
+    "services": "Servicios",
+    "contact": "Contacto",
+    "newsletter": "Boletín",
+    "newsletterText": "Suscríbete para recibir las mejores ofertas e inspiración.",
+    "subscribe": "Suscribirse",
+    "rights": "Todos los derechos reservados. Registrado en England & Wales.",
+    "yourEmail": "Tu correo electrónico",
+    "atolTitle": "Protegido por ATOL",
+    "atolCopy": "Todas las vacaciones están completamente protegidas por la Autoridad de Aviación Civil",
+    "destLinks": {
+      "europe": "Europa",
+      "asiaPacific": "Asia y Pacífico",
+      "africa": "África",
+      "maldives": "Maldivas",
+      "cityBreaks": "Escapadas",
+      "allInclusive": "Todo Incluido"
+    },
+    "serviceLinks": {
+      "holidayPackages": "Paquetes de Vacaciones",
+      "cityBreaks": "Escapadas",
+      "luxuryTravel": "Viajes de Lujo",
+      "groupTravel": "Viajes en Grupo",
+      "businessTravel": "Viajes de Negocios",
+      "visaAssistance": "Asistencia de Visado"
+    },
+    "legalLinks": {
+      "privacy": "Política de Privacidad",
+      "terms": "Términos de Servicio",
+      "cookies": "Política de Cookies"
+    }
+  },
+  "moodBoard": {
+    "title": "Travel Mood Board",
+    "subtitle": "Elige tu vibra y deja que la IA te conecte con los destinos perfectos",
+    "generateBtn": "Generar Mi Mood Board",
+    "generatingBtn": "Buscando tu viaje perfecto...",
+    "loadingText": "Nuestra IA está seleccionando recomendaciones personalizadas...",
+    "error": "No se pudieron cargar las recomendaciones. Inténtalo de nuevo.",
+    "resultsTitle": "Recomendaciones",
+    "availableOn": "Disponible en nuestro sitio web",
+    "viewDetails": "Ver Detalles",
+    "moods": {
+      "adventure": "Aventura",
+      "romantic": "Romántico",
+      "relaxation": "Relajación",
+      "cultural": "Cultural",
+      "beach": "Playa y Sol",
+      "city": "Vida Urbana",
+      "nature": "Naturaleza",
+      "luxury": "Lujo"
+    }
+  },
+  "aiPlanner": {
+    "title": "Planificador de Viajes IA",
+    "subtitle": "Describe el viaje de tus sueños y nuestra IA creará un itinerario personalizado",
+    "placeholder": "ej. Quiero unas vacaciones de playa de 5 días en Europa por menos de €600...",
+    "send": "Enviar",
+    "error": "Algo salió mal. Inténtalo de nuevo.",
+    "welcome": "¡Hola! Soy tu planificador de viajes personal. Cuéntame tus sueños, presupuesto y días disponibles."
+  },
+  "budget": {
+    "title": "Simulador de Presupuesto",
+    "subtitle": "Planifica el presupuesto de tu viaje y descubre hasta dónde llega tu dinero"
+  },
+  "map": {
+    "title": "Mapa Mundial de Destinos",
+    "subtitle": "Explora todos nuestros destinos alrededor del mundo"
+  }
+}
